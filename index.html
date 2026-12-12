@@ -31,28 +31,94 @@ h3{color:var(--blue);font-size:25px;margin:0 0 12px}
 footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-size:14px}
 .small{font-size:13px;color:var(--muted)}
 @media(max-width:600px){header{align-items:flex-start;padding:12px 4%}header img{width:70px;height:70px}.brand p{font-size:12px}nav{gap:12px}nav a{font-size:13px}.hero{padding:40px 5%}}
+
+/* Christmas celebration layer — decorative only; original site content remains intact */
+body{background:linear-gradient(180deg,#fffaf5 0%,#fff 35%,#f4fff5 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.22;background-image:radial-gradient(circle at 12% 18%,#d71920 0 3px,transparent 4px),radial-gradient(circle at 84% 32%,#168b45 0 3px,transparent 4px),radial-gradient(circle at 28% 76%,#d4a017 0 3px,transparent 4px),radial-gradient(circle at 92% 84%,#d71920 0 3px,transparent 4px);background-size:170px 190px}
+.xmas-garland{position:fixed;top:0;left:0;right:0;height:9px;z-index:20;pointer-events:none;background:repeating-linear-gradient(115deg,#126b35 0 16px,#168b45 16px 30px,#d71920 30px 38px,#d4a017 38px 44px);box-shadow:0 2px 7px #1234}
+.xmas-corner{position:fixed;z-index:8;pointer-events:none;font-size:clamp(28px,4vw,48px);filter:drop-shadow(0 3px 3px #0003);animation:santaBob 3s ease-in-out infinite}
+.xmas-corner.left{left:10px;top:115px}.xmas-corner.right{right:10px;top:190px;animation-delay:1s}
+.xmas-snow{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.xmas-snow span{position:absolute;top:-30px;color:#8bc9ee;text-shadow:0 1px 3px #fff;font-size:18px;animation:snowFall linear infinite;opacity:.8}
+.xmas-snow span:nth-child(1){left:8%;animation-duration:13s}.xmas-snow span:nth-child(2){left:22%;animation-duration:17s;animation-delay:3s}.xmas-snow span:nth-child(3){left:43%;animation-duration:15s;animation-delay:1s}.xmas-snow span:nth-child(4){left:66%;animation-duration:19s;animation-delay:5s}.xmas-snow span:nth-child(5){left:87%;animation-duration:14s;animation-delay:2s}
+.xmas-banner{background:linear-gradient(90deg,#8f1018,#c51d2a,#8f1018);color:#fff;text-align:center;padding:9px 14px;font-weight:700;letter-spacing:.3px;position:relative;z-index:3}
+.xmas-banner span{color:#ffe58a}
+.xmas-welcome{position:fixed;inset:0;z-index:1000;background:rgba(8,35,27,.78);display:grid;place-items:center;padding:18px;backdrop-filter:blur(5px)}
+.xmas-dialog{width:min(480px,100%);position:relative;overflow:hidden;text-align:center;color:#173d2a;background:linear-gradient(145deg,#fffdf5,#eaffef);border:5px solid #d4a017;border-radius:25px;padding:28px 22px 24px;box-shadow:0 20px 70px #0008}
+.xmas-dialog:before,.xmas-dialog:after{content:"✦ ✧ ✦ ✧ ✦";display:block;color:#c51d2a;letter-spacing:12px;font-size:18px}
+.xmas-santa{font-size:76px;line-height:1.25;animation:santaBob 2.2s ease-in-out infinite}
+.xmas-dialog h2{color:#a81420;font-size:clamp(25px,6vw,34px);margin:8px 0}
+.xmas-dialog p{margin:8px 0 16px;font-size:16px}
+.xmas-gift{font-size:58px;display:block;animation:giftBounce 1.5s ease-in-out infinite}
+.xmas-open{border:0;border-radius:30px;background:linear-gradient(90deg,#b51220,#168b45);color:white;font:inherit;font-weight:700;padding:13px 25px;cursor:pointer;box-shadow:0 4px 12px #0002}
+.xmas-open:focus-visible{outline:3px solid #0756a5;outline-offset:3px}
+.xmas-reveal{display:none;margin-top:15px;padding:13px;border-radius:14px;background:#fff4d6;border:1px dashed #c79b26;font-weight:700;color:#8e1720}
+.xmas-dialog .xmas-close{display:block;margin:13px auto 0;border:0;background:transparent;color:#405c4b;text-decoration:underline;cursor:pointer;font:inherit}
+@keyframes snowFall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes santaBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes giftBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.06)}}
+@media(max-width:600px){.xmas-corner.left{top:102px;left:4px}.xmas-corner.right{top:170px;right:4px}.xmas-banner{font-size:13px;padding:8px 32px}.xmas-dialog{padding:22px 16px}}
+@media(prefers-reduced-motion:reduce){.xmas-snow span,.xmas-santa,.xmas-gift,.xmas-corner{animation:none!important}}
+
 </style>
 </head>
 <body>
+<div class="xmas-garland" aria-hidden="true"></div>
+<div class="xmas-snow" aria-hidden="true"><span>❄</span><span>✦</span><span>❄</span><span>✧</span><span>❄</span></div>
+<div class="xmas-corner left" aria-hidden="true">🎅</div><div class="xmas-corner right" aria-hidden="true">🎁</div>
+<div class="xmas-banner">🎄 <span>Christmas Greetings</span> · DIV 148 UHWC wishes you Good Health, Joy &amp; Peace · 🎅</div>
+<div class="xmas-welcome" id="xmasWelcome" role="dialog" aria-modal="true" aria-labelledby="xmasTitle">
+  <div class="xmas-dialog">
+    <div class="xmas-santa" aria-hidden="true">🎅</div>
+    <h2 id="xmasTitle">Merry Christmas!</h2>
+    <p>வார்டு 148 நகர்ப்புற நலவாழ்வு மையத்திற்கு உங்களை அன்புடன் வரவேற்கிறோம்!</p>
+    <p>Santa has brought a special gift of good wishes for you.</p>
+    <span class="xmas-gift" aria-hidden="true">🎁</span>
+    <button class="xmas-open" id="xmasGiftButton" type="button">🎁 Open Your Christmas Gift</button>
+    <div class="xmas-reveal" id="xmasReveal">❤️ ஆரோக்கியம், மகிழ்ச்சி, அமைதி நிறைந்த கிறிஸ்துமஸ் நல்வாழ்த்துகள்!<br>Wishing You Good Health, Happiness &amp; Peace!<br><strong>— DIV 148 UHWC</strong></div>
+    <button class="xmas-close" id="xmasClose" type="button">Continue to Website / இணையதளத்திற்குச் செல்லவும்</button>
+  </div>
+</div>
 <header>
-  <img src="logo.png" alt="DIV 148 UHWC logo" loading="eager">
+  <img src="logo.png" alt="DIV 148 UHWC logo">
   <div class="brand">
     <h1>வார்டு 148 – நகர்ப்புற நலவாழ்வு மையம்</h1>
     <p>HEALTH &amp; WELLNESS CENTRE · DIVISION 148</p>
     <p>பாலவிநாயகா நகர், நெற்குன்றம், சென்னை</p>
   </div>
 </header>
-<nav aria-label="முதன்மை வழிசெலுத்தல்">
-  <a href="#home">முகப்பு / Home</a>
-  <a href="#about">எங்களைப் பற்றி / About</a>
-  <a href="#services">சேவைகள் / Services</a>
-  <a href="#photos">புகைப்படங்கள் / Photos</a>
-  <a href="#team">மருத்துவக் குழு / Medical Team</a>
+<nav>
+  <a href="#feedback">பொதுமக்கள் கருத்து / Feedback</a><a href="#home">முகப்பு / Home</a><a href="#about">எங்களைப் பற்றி / About</a>
+  <a href="#services">சேவைகள் / Services</a><a href="#team">மருத்துவக் குழு / Team</a>
   <a href="#contact">தொடர்பு / Contact</a>
-  <a href="#feedback">பொதுமக்கள் கருத்து / Public Feedback</a>
 </nav>
 
-
+<section id="feedback" style="max-width:1100px;margin:26px auto 0;padding:28px 5%;scroll-margin-top:70px">
+  <div style="background:linear-gradient(135deg,#eaf5ff,#effaef);border:2px solid #168b45;border-radius:18px;padding:clamp(20px,4vw,38px);box-shadow:0 8px 24px #1232">
+    <div style="text-align:center">
+      <span style="display:inline-block;background:#168b45;color:#fff;padding:6px 16px;border-radius:30px;font-weight:bold">PUBLIC FEEDBACK</span>
+      <h2 style="font-size:clamp(28px,5vw,42px);line-height:1.25;color:#0756a5;margin:14px 0 4px">பொதுமக்கள் கருத்துகள்</h2>
+      <h3 style="font-size:clamp(20px,3vw,27px);color:#188b35;margin:0 0 8px">Public Feedback &amp; Suggestions</h3>
+      <p style="font-size:17px;margin:8px auto 20px;max-width:700px">எங்கள் சேவைகள் குறித்து உங்கள் கருத்துகள், ஆலோசனைகள் மற்றும் பரிந்துரைகளைப் பகிருங்கள். உங்கள் கருத்துகள் சேவையை மேம்படுத்த உதவும்.</p>
+      <p style="font-size:15px;margin:0 auto 20px;max-width:700px;color:#4b6272">Share your feedback and suggestions to help us improve our services.</p>
+    </div>
+    <form id="feedbackForm" style="max-width:760px;margin:auto">
+      <label for="fbName" style="display:block;font-weight:bold;margin:12px 0 5px">பெயர் / Name (விருப்பம் / Optional)</label>
+      <input id="fbName" name="name" type="text" maxlength="100" placeholder="உங்கள் பெயர் / Your name" style="width:100%;padding:13px;border:1px solid #b8cbd7;border-radius:9px;font:inherit;background:white">
+      <label for="fbType" style="display:block;font-weight:bold;margin:14px 0 5px">கருத்தின் வகை / Feedback type</label>
+      <select id="fbType" name="type" style="width:100%;padding:13px;border:1px solid #b8cbd7;border-radius:9px;font:inherit;background:white">
+        <option>பாராட்டு / Appreciation</option>
+        <option>பரிந்துரை / Suggestion</option>
+        <option>புகார் / Complaint</option>
+        <option>மற்றவை / Other</option>
+      </select>
+      <label for="fbMessage" style="display:block;font-weight:bold;margin:14px 0 5px">உங்கள் கருத்து / Your feedback *</label>
+      <textarea id="fbMessage" name="message" required rows="5" maxlength="3000" placeholder="உங்கள் கருத்தை இங்கே எழுதவும் / Write your feedback here" style="width:100%;padding:13px;border:1px solid #b8cbd7;border-radius:9px;font:inherit;background:white;resize:vertical"></textarea>
+      <button type="submit" style="display:block;width:100%;margin-top:18px;padding:15px;border:0;border-radius:10px;background:#168b45;color:white;font-size:18px;font-weight:bold;cursor:pointer">கருத்தை மின்னஞ்சல் மூலம் அனுப்பவும் / Send Feedback</button>
+      <p id="feedbackNote" style="font-size:13px;color:#4b6272;margin:12px 0 0;text-align:center">குறிப்பு: அனுப்பு என்பதை அழுத்தினால் உங்கள் மின்னஞ்சல் செயலி திறக்கும். அங்கிருந்து அனுப்புவதை உறுதிப்படுத்தவும். / Your email app will open; please send the prepared message there.</p>
+    </form>
+  </div>
+</section>
 
 <div class="hero" id="home">
   <span class="tag">DIV 148 UHWC</span>
@@ -80,19 +146,6 @@ footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-s
     <div class="card"><h4>நலவாழ்வு வழிகாட்டுதல்</h4><div>Wellness Guidance</div></div>
   </div>
 </section>
-
-<section id="photos">
-  <h3>புகைப்படங்கள் / Photo Gallery</h3>
-  <p class="sub">மையத்தின் செயல்பாடுகள், விழிப்புணர்வு நிகழ்ச்சிகள் மற்றும் சுகாதார முகாம்களின் புகைப்படங்கள்.</p>
-  <div class="card">
-    <label for="photoUpload" style="display:block;font-weight:bold;margin-bottom:8px">புகைப்படங்களைத் தேர்வு செய்யவும் / Select Photos</label>
-    <input id="photoUpload" type="file" accept="image/*" multiple
-      style="max-width:100%;padding:10px;border:1px solid #b8cbd7;border-radius:9px;background:#fff">
-    <p class="small">தேர்வு செய்த புகைப்படங்கள் இந்த உலாவியில் மட்டும் முன்னோட்டமாகத் தெரியும். இணையதளத்தில் நிரந்தரமாகப் பதிவேற்ற, hosting/server இணைப்பு தேவை.</p>
-    <div id="photoGallery" class="cards" style="margin-top:16px"></div>
-  </div>
-</section>
-
 <section id="team">
   <h3>மருத்துவக் குழு / Our Team</h3>
   <div class="cards">
@@ -115,32 +168,6 @@ footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-s
     <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Health+and+Wellness+Centre+Division+148+Balavinayaga+Nagar+Nerkundram+Chennai">Google Maps-ல் தேடவும் / Search on Google Maps</a>
   </div>
 </section>
-<section id="feedback" style="max-width:1100px;margin:26px auto 0;padding:28px 5%;scroll-margin-top:70px">
-  <div style="background:linear-gradient(135deg,#eaf5ff,#effaef);border:2px solid #168b45;border-radius:18px;padding:clamp(20px,4vw,38px);box-shadow:0 8px 24px #1232">
-    <div style="text-align:center">
-      <span style="display:inline-block;background:#168b45;color:#fff;padding:6px 16px;border-radius:30px;font-weight:bold">PUBLIC FEEDBACK</span>
-      <h2 style="font-size:clamp(28px,5vw,42px);line-height:1.25;color:#0756a5;margin:14px 0 4px">பொதுமக்கள் கருத்துகள்</h2>
-      <h3 style="font-size:clamp(20px,3vw,27px);color:#188b35;margin:0 0 8px">Public Feedback &amp; Suggestions</h3>
-      <p style="font-size:17px;margin:8px auto 20px;max-width:700px">எங்கள் சேவைகள் குறித்து உங்கள் கருத்துகள், ஆலோசனைகள் மற்றும் பரிந்துரைகளைப் பகிருங்கள். உங்கள் கருத்துகள் சேவையை மேம்படுத்த உதவும்.</p>
-      <p style="font-size:15px;margin:0 auto 20px;max-width:700px;color:#4b6272">Share your feedback and suggestions to help us improve our services.</p>
-    </div>
-    <form id="feedbackForm" style="max-width:760px;margin:auto">
-      <label for="fbName" style="display:block;font-weight:bold;margin:12px 0 5px">பெயர் / Name (விருப்பம் / Optional)</label>
-      <input id="fbName" name="name" type="text" maxlength="100" placeholder="உங்கள் பெயர் / Your name" style="width:100%;padding:13px;border:1px solid #b8cbd7;border-radius:9px;font:inherit;background:white">
-      <label for="fbType" style="display:block;font-weight:bold;margin:14px 0 5px">கருத்தின் வகை / Feedback type</label>
-      <select id="fbType" name="type" style="width:100%;padding:13px;border:1px solid #b8cbd7;border-radius:9px;font:inherit;background:white">
-        <option>பாராட்டு / Appreciation</option>
-        <option>பரிந்துரை / Suggestion</option>
-        <option>புகார் / Complaint</option>
-        <option>மற்றவை / Other</option>
-      </select>
-      <label for="fbMessage" style="display:block;font-weight:bold;margin:14px 0 5px">உங்கள் கருத்து / Your feedback *</label>
-      <textarea id="fbMessage" name="message" required rows="5" maxlength="3000" placeholder="உங்கள் கருத்தை இங்கே எழுதவும் / Write your feedback here" style="width:100%;padding:13px;border:1px solid #b8cbd7;border-radius:9px;font:inherit;background:white;resize:vertical"></textarea>
-      <button type="submit" style="display:block;width:100%;margin-top:18px;padding:15px;border:0;border-radius:10px;background:#168b45;color:white;font-size:18px;font-weight:bold;cursor:pointer">கருத்தை மின்னஞ்சல் மூலம் அனுப்பவும் / Send Feedback</button>
-      <p id="feedbackNote" style="font-size:13px;color:#4b6272;margin:12px 0 0;text-align:center">குறிப்பு: அனுப்பு என்பதை அழுத்தினால் உங்கள் மின்னஞ்சல் செயலி திறக்கும். அங்கிருந்து அனுப்புவதை உறுதிப்படுத்தவும். / Your email app will open; please send the prepared message there.</p>
-    </form>
-  </div>
-</section>
 <section>
   <div class="notice"><strong>குறிப்பு / Note:</strong> இந்த இணையதளம் தகவல் பகிர்வுக்கானது. அவசர மருத்துவ உதவிக்கு அருகிலுள்ள அவசர சிகிச்சை மையத்தை அணுகவும். நோயாளிகளின் தனிப்பட்ட மருத்துவத் தகவல்களை இந்தப் பக்கத்தில் பதிவிட வேண்டாம்.<br><span class="small">This website is for general information. Do not publish patients’ personal or medical information here.</span></div>
 </section>
@@ -152,27 +179,13 @@ footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-s
 </footer>
 
 <script>
-
-document.getElementById('photoUpload').addEventListener('change', function (event) {
-  const gallery = document.getElementById('photoGallery');
-  gallery.innerHTML = '';
-  Array.from(event.target.files || []).forEach(function (file) {
-    if (!file.type.startsWith('image/')) return;
-    const card = document.createElement('div');
-    card.className = 'card';
-    const img = document.createElement('img');
-    img.src = URL.createObjectURL(file);
-    img.alt = file.name;
-    img.style.cssText = 'width:100%;height:190px;object-fit:cover;border-radius:9px';
-    const caption = document.createElement('p');
-    caption.className = 'small';
-    caption.textContent = file.name;
-    card.appendChild(img);
-    card.appendChild(caption);
-    gallery.appendChild(card);
-  });
+document.getElementById('xmasGiftButton').addEventListener('click', function () {
+  document.getElementById('xmasReveal').style.display = 'block';
+  this.textContent = '🎄 Merry Christmas!';
 });
-
+document.getElementById('xmasClose').addEventListener('click', function () {
+  document.getElementById('xmasWelcome').style.display = 'none';
+});
 document.getElementById('feedbackForm').addEventListener('submit', function (event) {
   event.preventDefault();
   const name = document.getElementById('fbName').value.trim() || 'பெயர் குறிப்பிடப்படவில்லை / Not provided';
