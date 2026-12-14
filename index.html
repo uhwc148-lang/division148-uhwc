@@ -60,6 +60,21 @@ footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-s
 .upload-panel{background:#f4f9fc;border:1px dashed #9bb8c8;border-radius:14px;padding:16px}
 @media(max-width:600px){.staff-photo,.staff-placeholder{width:125px;height:125px}.social-link{padding:9px 12px}}
 
+
+.admin-entry{margin-top:24px;padding-top:18px;border-top:1px solid #dce9ef}
+.admin-panel{margin-top:16px;padding:20px;border:1px solid #b7cbd8;border-radius:14px;background:#f4f9fc}
+.admin-panel h4{margin:0 0 8px;color:#0756a5;font-size:20px}
+.admin-panel label{display:block;font-weight:700;margin:13px 0 5px}
+.admin-panel input,.admin-panel textarea{display:block;width:100%;padding:12px;border:1px solid #b8cbd7;border-radius:9px;background:#fff;font:inherit}
+.admin-panel input[type=file]{padding:9px}
+.admin-panel button{border:0;cursor:pointer;font:inherit}
+.awareness-card{background:#fff;border:1px solid #dce9ef;border-radius:14px;padding:12px;box-shadow:0 5px 18px #0b45600d}
+.awareness-card img{width:100%;height:220px;object-fit:cover;border-radius:9px;display:block}
+.awareness-card h4{margin:10px 0 4px;color:#0756a5;font-size:18px}
+.awareness-card p{margin:5px 0;white-space:pre-wrap}
+.awareness-date{font-size:12px;color:#6b7d88}
+@media(max-width:600px){.awareness-card img{height:190px}.admin-panel{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -111,16 +126,46 @@ footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-s
 </section>
 
 
+
 <section id="photos">
   <h3>சுகாதார விழிப்புணர்வு புகைப்படத் தொகுப்பு / Health Awareness Gallery</h3>
-  <p class="sub">முகாம்கள், விழிப்புணர்வு நிகழ்ச்சிகள், சுகாதாரச் செய்திகள் மற்றும் பொதுமக்களுக்கான விழிப்புணர்வு படங்கள்.</p>
-  <div class="upload-panel">
-    <label for="awarenessUpload" style="display:block;font-weight:bold;margin-bottom:8px">புதிய விழிப்புணர்வு புகைப்படங்களைத் தேர்வு செய்யவும் / Add New Awareness Photos</label>
-    <input id="awarenessUpload" type="file" accept="image/*" multiple style="max-width:100%;padding:10px;background:#fff;border:1px solid #b8cbd7;border-radius:9px">
-    <p class="small">ஒரே நேரத்தில் பல புகைப்படங்களைத் தேர்வு செய்யலாம். தலைப்பையும் சேர்க்கலாம். இங்கு காட்டப்படுவது முன்னோட்டம் மட்டுமே; அனைவருக்கும் இணையதளத்தில் நிரந்தரமாகக் காட்ட, புகைப்படக் கோப்புகளையும் GitHub Repository-ல் பதிவேற்ற வேண்டும்.</p>
-    <div id="awarenessGallery" class="gallery-grid" aria-live="polite"></div>
+  <p class="sub">DIVISION 148 வெளியிடும் சுகாதார விழிப்புணர்வு புகைப்படங்கள், தலைப்புகள் மற்றும் செய்திகளை உலகம் முழுவதும் காணலாம்.</p>
+  <div id="publicAwarenessGallery" class="gallery-grid" aria-live="polite">
+    <p class="small">விழிப்புணர்வு பதிவுகள் ஏற்றப்படுகின்றன... / Loading awareness posts...</p>
+  </div>
+  <p id="galleryStatus" class="small" role="status"></p>
+
+  <div class="admin-entry">
+    <button type="button" class="btn alt" id="adminToggle" aria-expanded="false">🔐 நிர்வாகி உள்நுழைவு / Admin Login</button>
+    <p class="small">பதிவுகளை வெளியிட அங்கீகரிக்கப்பட்ட DIVISION 148 நிர்வாகி கணக்கு மட்டும் அனுமதிக்கப்படும்.</p>
+  </div>
+
+  <div id="adminPanel" class="admin-panel" hidden>
+    <h4>நிர்வாகி மட்டும் – புதிய விழிப்புணர்வு பதிவு</h4>
+    <p class="small">GitHub Fine-grained Personal Access Token மூலம் உள்நுழையவும். Token இந்தப் பக்கத்தில் சேமிக்கப்படாது; உலாவி நினைவகத்தில் மட்டும் இருக்கும்.</p>
+    <label for="adminToken">GitHub Token</label>
+    <input id="adminToken" type="password" autocomplete="off" placeholder="github_pat_..." />
+    <button type="button" class="btn" id="adminLogin">கணக்கைச் சரிபார்க்கவும் / Verify Admin</button>
+    <p id="adminAuthStatus" class="small" role="status"></p>
+
+    <form id="awarenessPostForm" hidden>
+      <label for="awarenessPhoto">விழிப்புணர்வு புகைப்படம் / Awareness Photo *</label>
+      <input id="awarenessPhoto" type="file" accept="image/jpeg,image/png,image/webp" required />
+      <label for="awarenessTitleTa">தலைப்பு – தமிழ் *</label>
+      <input id="awarenessTitleTa" type="text" maxlength="140" required placeholder="உதா: டெங்கு காய்ச்சல் தடுப்பு விழிப்புணர்வு" />
+      <label for="awarenessMessageTa">விழிப்புணர்வு செய்தி – தமிழ் *</label>
+      <textarea id="awarenessMessageTa" rows="4" maxlength="2500" required placeholder="பொதுமக்களுக்கான விழிப்புணர்வு செய்தியை எழுதவும்"></textarea>
+      <label for="awarenessTitleEn">Title – English (Optional)</label>
+      <input id="awarenessTitleEn" type="text" maxlength="140" placeholder="Awareness title in English" />
+      <label for="awarenessMessageEn">Awareness Message – English (Optional)</label>
+      <textarea id="awarenessMessageEn" rows="3" maxlength="2500" placeholder="Write the public health awareness message in English"></textarea>
+      <button type="submit" class="btn" id="publishAwareness">🌐 இணையதளத்தில் வெளியிடவும் / Publish</button>
+      <button type="button" class="btn alt" id="adminLogout">வெளியேறு / Logout</button>
+      <p id="publishStatus" class="small" role="status"></p>
+    </form>
   </div>
 </section>
+
 
 
 
@@ -133,30 +178,20 @@ footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-s
       <h4>டாக்டர் கங்கா உதய லட்சுமி</h4>
       <div class="staff-role">மருத்துவர் / Doctor</div>
       <div class="staff-org">National Health Mission (NHM)<br>NUHM, GCC, Chennai</div>
-      <label class="upload-label">மருத்துவர் புகைப்படம் பதிவேற்றம்
-        <input type="file" accept="image/*" data-preview="doctorPhoto">
-      </label>
     </article>
     <article class="staff-profile">
       <img id="nursePhoto" class="staff-photo" src="nurse_div148.png" alt="பசும்பொன் – செவிலியர்">
       <h4>பசும்பொன்</h4>
       <div class="staff-role">செவிலியர் / Nursing Staff</div>
       <div class="staff-org">National Health Mission (NHM)<br>NUHM, GCC, Chennai</div>
-      <label class="upload-label">செவிலியர் புகைப்படம் பதிவேற்றம்
-        <input type="file" accept="image/*" data-preview="nursePhoto">
-      </label>
     </article>
     <article class="staff-profile">
       <img id="inspectorPhoto" class="staff-photo" src="health_inspector_div148.png" alt="பிரவீன் – சுகாதார ஆய்வாளர்">
       <h4>பிரவீன்</h4>
       <div class="staff-role">சுகாதார ஆய்வாளர் / Health Inspector</div>
       <div class="staff-org">National Health Mission (NHM)<br>NUHM, GCC, Chennai</div>
-      <label class="upload-label">சுகாதார ஆய்வாளர் புகைப்படம் பதிவேற்றம்
-        <input type="file" accept="image/*" data-preview="inspectorPhoto">
-      </label>
     </article>
   </div>
-  <p class="small">குறிப்பு: புகைப்படங்களைத் தேர்வு செய்தால் இந்த உலாவியில் முன்னோட்டமாகத் தெரியும். இணையதளத்தில் நிரந்தரமாக வெளியிட, படங்களை GitHub-ல் பதிவேற்றி, கோப்பு பெயர்களை HTML-ல் இணைக்க வேண்டும்.</p>
 </section>
 
 <section id="contact">
@@ -232,76 +267,219 @@ footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-s
   <span>© 2026 · Community Health &amp; Wellness</span>
 </footer>
 
+
 <script>
+(function () {
+  const OWNER = 'uhwc148-lang';
+  const REPO = 'division148-uhwc';
+  const BRANCH = 'main';
+  const MANIFEST = 'awareness-posts.json';
+  const API = 'https://api.github.com';
+  let adminToken = '';
 
-document.getElementById('photoUpload').addEventListener('change', function (event) {
-  const gallery = document.getElementById('photoGallery');
-  gallery.innerHTML = '';
-  Array.from(event.target.files || []).forEach(function (file) {
-    if (!file.type.startsWith('image/')) return;
-    const card = document.createElement('div');
-    card.className = 'card';
-    const img = document.createElement('img');
-    img.src = URL.createObjectURL(file);
-    img.alt = file.name;
-    img.style.cssText = 'width:100%;height:190px;object-fit:cover;border-radius:9px';
-    const caption = document.createElement('p');
-    caption.className = 'small';
-    caption.textContent = file.name;
-    card.appendChild(img);
-    card.appendChild(caption);
-    gallery.appendChild(card);
+  function apiHeaders(token) {
+    return {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': 'Bearer ' + token,
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+  function setText(id, message) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = message;
+  }
+  function safeDate(value) {
+    try { return new Date(value).toLocaleDateString('ta-IN', {year:'numeric',month:'long',day:'numeric'}); }
+    catch (_) { return ''; }
+  }
+  async function loadPosts() {
+    const container = document.getElementById('publicAwarenessGallery');
+    try {
+      const response = await fetch('./' + MANIFEST + '?v=' + Date.now(), {cache:'no-store'});
+      if (!response.ok) throw new Error('manifest');
+      const posts = await response.json();
+      container.innerHTML = '';
+      if (!Array.isArray(posts) || posts.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'small';
+        empty.textContent = 'புதிய விழிப்புணர்வு பதிவுகள் விரைவில் இங்கே வெளியிடப்படும். / New awareness posts will appear here.';
+        container.appendChild(empty);
+        return;
+      }
+      posts.slice().reverse().forEach(function(post) {
+        const card = document.createElement('article');
+        card.className = 'awareness-card';
+        const img = document.createElement('img');
+        img.src = post.image;
+        img.alt = post.titleTa || 'DIVISION 148 Health Awareness';
+        img.loading = 'lazy';
+        const title = document.createElement('h4');
+        title.textContent = post.titleTa || '';
+        const message = document.createElement('p');
+        message.textContent = post.messageTa || '';
+        card.appendChild(img);
+        card.appendChild(title);
+        card.appendChild(message);
+        if (post.titleEn) {
+          const enTitle = document.createElement('h4');
+          enTitle.textContent = post.titleEn;
+          enTitle.style.fontSize = '16px';
+          card.appendChild(enTitle);
+        }
+        if (post.messageEn) {
+          const enMessage = document.createElement('p');
+          enMessage.textContent = post.messageEn;
+          enMessage.className = 'small';
+          card.appendChild(enMessage);
+        }
+        const date = document.createElement('div');
+        date.className = 'awareness-date';
+        date.textContent = safeDate(post.publishedAt);
+        card.appendChild(date);
+        container.appendChild(card);
+      });
+    } catch (error) {
+      container.innerHTML = '';
+      const note = document.createElement('p');
+      note.className = 'small';
+      note.textContent = 'விழிப்புணர்வு பதிவுகளை இப்போது ஏற்ற முடியவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும். / Could not load awareness posts.';
+      container.appendChild(note);
+    }
+  }
+
+  document.getElementById('adminToggle').addEventListener('click', function() {
+    const panel = document.getElementById('adminPanel');
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    this.setAttribute('aria-expanded', String(opening));
   });
-});
 
-document.getElementById('feedbackForm').addEventListener('submit', function (event) {
-  event.preventDefault();
-  const name = document.getElementById('fbName').value.trim() || 'பெயர் குறிப்பிடப்படவில்லை / Not provided';
-  const type = document.getElementById('fbType').value;
-  const message = document.getElementById('fbMessage').value.trim();
-  if (!message) return;
-  const subject = encodeURIComponent('DIVISION 148 UHWC - Public Feedback');
-  const body = encodeURIComponent('Name: ' + name + '\nFeedback type: ' + type + '\n\nFeedback:\n' + message);
-  document.getElementById('feedbackNote').textContent =
-    'உங்கள் மின்னஞ்சல் செயலியில் செய்தி தயாராக உள்ளது. தயவுசெய்து Send அழுத்தவும். / Your email app has the draft; please tap Send.';
-  window.location.href = 'mailto:uhwc148@gmail.com?subject=' + subject + '&body=' + body;
-});
-
-// Staff portrait previews (local browser preview)
-document.querySelectorAll('.staff-profile input[type="file"]').forEach(function(input) {
-  input.addEventListener('change', function() {
-    const file = input.files && input.files[0];
-    if (!file || !file.type.startsWith('image/')) return;
-    const img = document.getElementById(input.dataset.preview);
-    if (img.dataset.objectUrl) URL.revokeObjectURL(img.dataset.objectUrl);
-    img.dataset.objectUrl = URL.createObjectURL(file);
-    img.src = img.dataset.objectUrl;
-    img.hidden = false;
+  document.getElementById('adminLogin').addEventListener('click', async function() {
+    const token = document.getElementById('adminToken').value.trim();
+    if (!token) { setText('adminAuthStatus', 'GitHub Token உள்ளிடவும்.'); return; }
+    setText('adminAuthStatus', 'GitHub கணக்கைச் சரிபார்க்கிறது...');
+    try {
+      const userRes = await fetch(API + '/user', {headers:apiHeaders(token)});
+      if (!userRes.ok) throw new Error('GitHub token சரிபார்க்க முடியவில்லை.');
+      const user = await userRes.json();
+      if (user.login !== OWNER) throw new Error('இந்த நிர்வாக வசதி ' + OWNER + ' கணக்கிற்கு மட்டும்.');
+      const repoRes = await fetch(API + '/repos/' + OWNER + '/' + REPO, {headers:apiHeaders(token)});
+      if (!repoRes.ok) throw new Error('Repository அணுகல் இல்லை.');
+      const repo = await repoRes.json();
+      if (!(repo.permissions && repo.permissions.push)) throw new Error('இந்தக் கணக்கிற்கு Repository-ல் எழுதும் அனுமதி இல்லை.');
+      adminToken = token;
+      document.getElementById('adminToken').value = '';
+      document.getElementById('awarenessPostForm').hidden = false;
+      setText('adminAuthStatus', 'வணக்கம் ' + user.login + '! நிர்வாக அணுகல் உறுதிசெய்யப்பட்டது.');
+    } catch (error) {
+      adminToken = '';
+      setText('adminAuthStatus', error.message || 'உள்நுழைவு தோல்வியடைந்தது.');
+    }
   });
-});
 
-// Awareness gallery previews with editable captions
-document.getElementById('awarenessUpload').addEventListener('change', function(event) {
-  const gallery = document.getElementById('awarenessGallery');
-  Array.from(event.target.files || []).forEach(function(file) {
-    if (!file.type.startsWith('image/')) return;
-    const item = document.createElement('div');
-    item.className = 'gallery-item';
-    const img = document.createElement('img');
-    img.src = URL.createObjectURL(file);
-    img.alt = file.name;
-    const caption = document.createElement('input');
-    caption.type = 'text';
-    caption.maxLength = 120;
-    caption.placeholder = 'புகைப்படத் தலைப்பு / Caption';
-    caption.value = file.name.replace(/\\.[^.]+$/, '');
-    item.appendChild(img);
-    item.appendChild(caption);
-    gallery.appendChild(item);
+  async function getFile(path) {
+    const res = await fetch(API + '/repos/' + OWNER + '/' + REPO + '/contents/' + encodeURIComponent(path).replace(/%2F/g,'/') + '?ref=' + BRANCH, {headers:apiHeaders(adminToken)});
+    if (res.status === 404) return {sha:null, content:null};
+    if (!res.ok) throw new Error('GitHub கோப்பைப் படிக்க முடியவில்லை: ' + path);
+    const data = await res.json();
+    const decoded = decodeURIComponent(escape(atob((data.content || '').replace(/\n/g,''))));
+    return {sha:data.sha, content:decoded};
+  }
+  async function putFile(path, contentBase64, message, sha) {
+    const body = {message:message, content:contentBase64, branch:BRANCH};
+    if (sha) body.sha = sha;
+    const res = await fetch(API + '/repos/' + OWNER + '/' + REPO + '/contents/' + path.split('/').map(encodeURIComponent).join('/'), {
+      method:'PUT', headers:Object.assign(apiHeaders(adminToken), {'Content-Type':'application/json'}),
+      body:JSON.stringify(body)
+    });
+    if (!res.ok) {
+      const detail = await res.json().catch(()=>({}));
+      throw new Error(detail.message || 'GitHub-ல் கோப்பைச் சேமிக்க முடியவில்லை.');
+    }
+    return await res.json();
+  }
+  function fileToBase64(file) {
+    return new Promise(function(resolve,reject) {
+      const reader = new FileReader();
+      reader.onload = function() { resolve(String(reader.result).split(',')[1]); };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+  function utf8ToBase64(value) {
+    const bytes = new TextEncoder().encode(value);
+    let binary = '';
+    bytes.forEach(b => binary += String.fromCharCode(b));
+    return btoa(binary);
+  }
+
+  document.getElementById('awarenessPostForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+    if (!adminToken) { setText('publishStatus', 'முதலில் நிர்வாகியாக உள்நுழையவும்.'); return; }
+    const file = document.getElementById('awarenessPhoto').files[0];
+    const titleTa = document.getElementById('awarenessTitleTa').value.trim();
+    const messageTa = document.getElementById('awarenessMessageTa').value.trim();
+    if (!file || !titleTa || !messageTa) { setText('publishStatus', 'புகைப்படம், தமிழ் தலைப்பு, தமிழ் செய்தி ஆகியவை தேவை.'); return; }
+    if (file.size > 7 * 1024 * 1024) { setText('publishStatus', 'புகைப்படம் 7 MB-க்கு குறைவாக இருக்க வேண்டும்.'); return; }
+    const button = document.getElementById('publishAwareness');
+    button.disabled = true;
+    setText('publishStatus', 'பதிவை GitHub-ல் சேமிக்கிறது. தயவுசெய்து காத்திருக்கவும்...');
+    try {
+      const ext = file.type === 'image/png' ? 'png' : (file.type === 'image/webp' ? 'webp' : 'jpg');
+      const slug = titleTa.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,35) || 'health-awareness';
+      const imagePath = 'awareness-' + Date.now() + '-' + slug + '.' + ext;
+      await putFile(imagePath, await fileToBase64(file), 'Add awareness image: ' + titleTa, null);
+
+      const current = await getFile(MANIFEST);
+      let posts = [];
+      if (current.content) {
+        try { posts = JSON.parse(current.content); } catch (_) { posts = []; }
+      }
+      if (!Array.isArray(posts)) posts = [];
+      posts.push({
+        image:imagePath,
+        titleTa:titleTa,
+        messageTa:messageTa,
+        titleEn:document.getElementById('awarenessTitleEn').value.trim(),
+        messageEn:document.getElementById('awarenessMessageEn').value.trim(),
+        publishedAt:new Date().toISOString(),
+        publishedBy:OWNER
+      });
+      await putFile(MANIFEST, utf8ToBase64(JSON.stringify(posts, null, 2)), 'Publish awareness post: ' + titleTa, current.sha);
+      setText('publishStatus', 'வெற்றிகரமாக வெளியிடப்பட்டது! இணையதளத்தில் அனைவருக்கும் விரைவில் தெரியும்.');
+      this.reset();
+      await loadPosts();
+    } catch (error) {
+      setText('publishStatus', 'பதிவிட முடியவில்லை: ' + (error.message || 'தெரியாத பிழை'));
+    } finally {
+      button.disabled = false;
+    }
   });
-});
 
+  document.getElementById('adminLogout').addEventListener('click', function() {
+    adminToken = '';
+    document.getElementById('awarenessPostForm').hidden = true;
+    setText('adminAuthStatus', 'நிர்வாகி வெளியேறிவிட்டார்.');
+    setText('publishStatus', '');
+  });
+
+  document.getElementById('feedbackForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    const name = document.getElementById('fbName').value.trim() || 'பெயர் குறிப்பிடப்படவில்லை / Not provided';
+    const type = document.getElementById('fbType').value;
+    const message = document.getElementById('fbMessage').value.trim();
+    if (!message) return;
+    const subject = encodeURIComponent('DIVISION 148 UHWC - Public Feedback');
+    const body = encodeURIComponent('Name: ' + name + '\nFeedback type: ' + type + '\n\nFeedback:\n' + message);
+    document.getElementById('feedbackNote').textContent =
+      'உங்கள் மின்னஞ்சல் செயலியில் செய்தி தயாராக உள்ளது. தயவுசெய்து Send அழுத்தவும். / Your email app has the draft; please tap Send.';
+    window.location.href = 'mailto:uhwc148@gmail.com?subject=' + subject + '&body=' + body;
+  });
+
+  loadPosts();
+})();
 </script>
+
 
 </body>
 </html>
