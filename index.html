@@ -31,6 +31,35 @@ h3{color:var(--blue);font-size:25px;margin:0 0 12px}
 footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-size:14px}
 .small{font-size:13px;color:var(--muted)}
 @media(max-width:600px){header{align-items:flex-start;padding:12px 4%}header img{width:70px;height:70px}.brand p{font-size:12px}nav{gap:12px}nav a{font-size:13px}.hero{padding:40px 5%}}
+
+/* Professional staff profiles and awareness gallery */
+.social-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.social-link{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:12px;
+  color:#fff;text-decoration:none;font-weight:700;box-shadow:0 4px 12px #1232;transition:transform .2s}
+.social-link:hover{transform:translateY(-2px)}
+.social-link svg{width:22px;height:22px;fill:currentColor}
+.social-instagram{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
+.social-facebook{background:#1877f2}.social-x{background:#111}
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.staff-profile{text-align:center;border:1px solid #dce9ef;border-radius:16px;padding:18px;background:#fff;
+  box-shadow:0 6px 20px #0b456010}
+.staff-photo{width:150px;height:150px;border-radius:50%;object-fit:cover;background:#edf3f6;
+  border:4px solid #e3f1f7;margin:0 auto 12px;display:block}
+.staff-placeholder{width:150px;height:150px;border-radius:50%;margin:0 auto 12px;background:#edf3f6;
+  display:flex;align-items:center;justify-content:center;color:#6b8290;font-size:42px;border:4px solid #e3f1f7}
+.staff-profile h4{margin:6px 0;color:#0756a5;font-size:19px}
+.staff-role{font-weight:700;color:#188b35}
+.staff-org{font-size:13px;color:#5d7180;line-height:1.5;margin-top:7px}
+.upload-label{display:inline-block;background:#0756a5;color:#fff;padding:9px 13px;border-radius:8px;
+  cursor:pointer;font-weight:700;font-size:13px;margin-top:10px}
+.upload-label input{display:none}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin-top:18px}
+.gallery-item{border:1px solid #dce9ef;border-radius:13px;padding:10px;background:#fff}
+.gallery-item img{width:100%;height:180px;object-fit:cover;border-radius:9px;display:block}
+.gallery-item input[type=text]{width:100%;padding:9px;margin-top:8px;border:1px solid #cbd9e1;border-radius:8px;font:inherit}
+.upload-panel{background:#f4f9fc;border:1px dashed #9bb8c8;border-radius:14px;padding:16px}
+@media(max-width:600px){.staff-photo,.staff-placeholder{width:125px;height:125px}.social-link{padding:9px 12px}}
+
 </style>
 </head>
 <body>
@@ -81,27 +110,55 @@ footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-s
   </div>
 </section>
 
+
 <section id="photos">
-  <h3>புகைப்படங்கள் / Photo Gallery</h3>
-  <p class="sub">மையத்தின் செயல்பாடுகள், விழிப்புணர்வு நிகழ்ச்சிகள் மற்றும் சுகாதார முகாம்களின் புகைப்படங்கள்.</p>
-  <div class="card">
-    <label for="photoUpload" style="display:block;font-weight:bold;margin-bottom:8px">புகைப்படங்களைத் தேர்வு செய்யவும் / Select Photos</label>
-    <input id="photoUpload" type="file" accept="image/*" multiple
-      style="max-width:100%;padding:10px;border:1px solid #b8cbd7;border-radius:9px;background:#fff">
-    <p class="small">தேர்வு செய்த புகைப்படங்கள் இந்த உலாவியில் மட்டும் முன்னோட்டமாகத் தெரியும். இணையதளத்தில் நிரந்தரமாகப் பதிவேற்ற, hosting/server இணைப்பு தேவை.</p>
-    <div id="photoGallery" class="cards" style="margin-top:16px"></div>
+  <h3>சுகாதார விழிப்புணர்வு புகைப்படத் தொகுப்பு / Health Awareness Gallery</h3>
+  <p class="sub">முகாம்கள், விழிப்புணர்வு நிகழ்ச்சிகள், சுகாதாரச் செய்திகள் மற்றும் பொதுமக்களுக்கான விழிப்புணர்வு படங்கள்.</p>
+  <div class="upload-panel">
+    <label for="awarenessUpload" style="display:block;font-weight:bold;margin-bottom:8px">புதிய விழிப்புணர்வு புகைப்படங்களைத் தேர்வு செய்யவும் / Add New Awareness Photos</label>
+    <input id="awarenessUpload" type="file" accept="image/*" multiple style="max-width:100%;padding:10px;background:#fff;border:1px solid #b8cbd7;border-radius:9px">
+    <p class="small">ஒரே நேரத்தில் பல புகைப்படங்களைத் தேர்வு செய்யலாம். தலைப்பையும் சேர்க்கலாம். இங்கு காட்டப்படுவது முன்னோட்டம் மட்டுமே; அனைவருக்கும் இணையதளத்தில் நிரந்தரமாகக் காட்ட, புகைப்படக் கோப்புகளையும் GitHub Repository-ல் பதிவேற்ற வேண்டும்.</p>
+    <div id="awarenessGallery" class="gallery-grid" aria-live="polite"></div>
   </div>
 </section>
 
+
+
 <section id="team">
-  <h3>மருத்துவக் குழு / Our Team</h3>
-  <div class="cards">
-    <div class="card staff"><h4>டாக்டர் கங்கா உதய லட்சுமி</h4><div>மருத்துவர் / Doctor</div></div>
-    <div class="card staff"><h4>பசும்பொன்</h4><div>செவிலியர் / Nursing Staff</div></div>
-    <div class="card staff"><h4>பிரவீன்</h4><div>சுகாதார ஆய்வாளர் / Health Inspector</div></div>
+  <h3>மருத்துவக் குழு / Our Medical Team</h3>
+  <p class="sub">வார்டு 148 நகர்ப்புற நலவாழ்வு மையத்தின் பணியாளர்கள்</p>
+  <div class="staff-grid">
+    <article class="staff-profile">
+      <img id="doctorPhoto" class="staff-photo" src="images/doctor_div148.png" alt="டாக்டர் கங்கா உதய லட்சுமி">
+      <h4>டாக்டர் கங்கா உதய லட்சுமி</h4>
+      <div class="staff-role">மருத்துவர் / Doctor</div>
+      <div class="staff-org">National Health Mission (NHM)<br>NUHM, GCC, Chennai</div>
+      <label class="upload-label">மருத்துவர் புகைப்படம் பதிவேற்றம்
+        <input type="file" accept="image/*" data-preview="doctorPhoto">
+      </label>
+    </article>
+    <article class="staff-profile">
+      <img id="nursePhoto" class="staff-photo" src="images/nurse_div148.png" alt="பசும்பொன் – செவிலியர்">
+      <h4>பசும்பொன்</h4>
+      <div class="staff-role">செவிலியர் / Nursing Staff</div>
+      <div class="staff-org">National Health Mission (NHM)<br>NUHM, GCC, Chennai</div>
+      <label class="upload-label">செவிலியர் புகைப்படம் பதிவேற்றம்
+        <input type="file" accept="image/*" data-preview="nursePhoto">
+      </label>
+    </article>
+    <article class="staff-profile">
+      <img id="inspectorPhoto" class="staff-photo" src="images/health_inspector_div148.png" alt="பிரவீன் – சுகாதார ஆய்வாளர்">
+      <h4>பிரவீன்</h4>
+      <div class="staff-role">சுகாதார ஆய்வாளர் / Health Inspector</div>
+      <div class="staff-org">National Health Mission (NHM)<br>NUHM, GCC, Chennai</div>
+      <label class="upload-label">சுகாதார ஆய்வாளர் புகைப்படம் பதிவேற்றம்
+        <input type="file" accept="image/*" data-preview="inspectorPhoto">
+      </label>
+    </article>
   </div>
-  <p class="small">பணியாளர் பெயர்கள் மற்றும் பதவிகளை வெளியிடுவதற்கு முன் மைய நிர்வாகத்தின் ஒப்புதலை உறுதிப்படுத்தவும்.</p>
+  <p class="small">குறிப்பு: புகைப்படங்களைத் தேர்வு செய்தால் இந்த உலாவியில் முன்னோட்டமாகத் தெரியும். இணையதளத்தில் நிரந்தரமாக வெளியிட, படங்களை GitHub-ல் பதிவேற்றி, கோப்பு பெயர்களை HTML-ல் இணைக்க வேண்டும்.</p>
 </section>
+
 <section id="contact">
   <h3>தொடர்பு மற்றும் முகவரி / Contact &amp; Location</h3>
   <div class="card">
@@ -113,7 +170,31 @@ footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-s
       <a href="mailto:uhwc148@gmail.com">uhwc148@gmail.com</a>
     </p>
     <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Health+and+Wellness+Centre+Division+148+Balavinayaga+Nagar+Nerkundram+Chennai">Google Maps-ல் தேடவும் / Search on Google Maps</a>
-  </div>
+  
+    
+    <div style="margin-top:22px;padding-top:16px;border-top:1px solid #dce9ef">
+      <h4 style="color:#0756a5;margin:0 0 10px">எங்கள் சமூக வலைதளங்கள் / Follow Us</h4>
+      <p style="margin:0 0 12px">எங்கள் சுகாதார விழிப்புணர்வு செய்திகள் மற்றும் நிகழ்ச்சிகளைப் பின்தொடருங்கள்.</p>
+      <div class="social-links">
+        <a class="social-link social-instagram" target="_blank" rel="noopener noreferrer"
+           href="https://www.instagram.com/div148.healthandwellness?cnvx=MWo4bWphZnNtaWhzOQ==" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm5.7-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>
+          Instagram
+        </a>
+        <a class="social-link social-facebook" target="_blank" rel="noopener noreferrer"
+           href="https://www.facebook.com/share/19wXNpsmLK/" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4z"/></svg>
+          Facebook
+        </a>
+        <a class="social-link social-x" target="_blank" rel="noopener noreferrer"
+           href="https://x.com/uhwc148" aria-label="X Twitter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 13.8 4.8 22H1.7l7.3-8.4L1.2 2h6.5l4.5 7.5L18.9 2zm-1.1 17.9h1.7L6.7 4H4.9l12.9 15.9z"/></svg>
+          X (Twitter)
+        </a>
+      </div>
+    </div>
+
+</div>
 </section>
 <section id="feedback" style="max-width:1100px;margin:26px auto 0;padding:28px 5%;scroll-margin-top:70px">
   <div style="background:linear-gradient(135deg,#eaf5ff,#effaef);border:2px solid #168b45;border-radius:18px;padding:clamp(20px,4vw,38px);box-shadow:0 8px 24px #1232">
@@ -185,6 +266,41 @@ document.getElementById('feedbackForm').addEventListener('submit', function (eve
     'உங்கள் மின்னஞ்சல் செயலியில் செய்தி தயாராக உள்ளது. தயவுசெய்து Send அழுத்தவும். / Your email app has the draft; please tap Send.';
   window.location.href = 'mailto:uhwc148@gmail.com?subject=' + subject + '&body=' + body;
 });
+
+// Staff portrait previews (local browser preview)
+document.querySelectorAll('.staff-profile input[type="file"]').forEach(function(input) {
+  input.addEventListener('change', function() {
+    const file = input.files && input.files[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const img = document.getElementById(input.dataset.preview);
+    if (img.dataset.objectUrl) URL.revokeObjectURL(img.dataset.objectUrl);
+    img.dataset.objectUrl = URL.createObjectURL(file);
+    img.src = img.dataset.objectUrl;
+    img.hidden = false;
+  });
+});
+
+// Awareness gallery previews with editable captions
+document.getElementById('awarenessUpload').addEventListener('change', function(event) {
+  const gallery = document.getElementById('awarenessGallery');
+  Array.from(event.target.files || []).forEach(function(file) {
+    if (!file.type.startsWith('image/')) return;
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(file);
+    img.alt = file.name;
+    const caption = document.createElement('input');
+    caption.type = 'text';
+    caption.maxLength = 120;
+    caption.placeholder = 'புகைப்படத் தலைப்பு / Caption';
+    caption.value = file.name.replace(/\\.[^.]+$/, '');
+    item.appendChild(img);
+    item.appendChild(caption);
+    gallery.appendChild(item);
+  });
+});
+
 </script>
 
 </body>
