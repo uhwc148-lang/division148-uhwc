@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="வார்டு 148 நகர்ப்புற நலவாழ்வு மையம், பாலவிநாயகா நகர், நெற்குன்றம், சென்னை.">
+<title>Division 148 | Health & Wellness Centre</title>
+<style>
+:root{--blue:#0756a5;--green:#188b35;--orange:#e87516;--ink:#183247;--muted:#5d7180;--pale:#f2f8fb}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Tamil",sans-serif;color:var(--ink);line-height:1.65;background:#fff}
+header{background:linear-gradient(115deg,#064a91,#0876b8);color:white;padding:14px 5%;display:flex;align-items:center;gap:18px}
+header img{width:92px;height:92px;object-fit:contain;background:white;border-radius:14px;padding:4px}
+.brand{flex:1}.brand h1{font-size:clamp(20px,3vw,30px);margin:0}.brand p{margin:2px 0;font-size:14px}
+nav{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #1232;padding:10px 5%;display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--blue);text-decoration:none;font-weight:700;font-size:14px}
+.hero{padding:58px 6%;background:linear-gradient(120deg,#edf7ff,#f0faef);text-align:center}
+.hero h2{font-size:clamp(27px,4vw,42px);color:var(--blue);line-height:1.3;margin:0 0 10px}
+.hero p{font-size:18px;margin:8px auto;max-width:760px}
+.tag{display:inline-block;background:#e5f5e8;color:#176a2b;border:1px solid #c4e7cb;padding:5px 14px;border-radius:30px;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:34px 5%}
+section{padding:22px 0;scroll-margin-top:70px}
+h3{color:var(--blue);font-size:25px;margin:0 0 12px}
+.sub{color:var(--muted);margin-top:-8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #dce9ef;border-radius:14px;padding:18px;box-shadow:0 5px 18px #0b45600d}
+.card h4{margin:0 0 6px;color:var(--green);font-size:18px}
+.staff{border-left:4px solid var(--green)}
+.notice{background:#fff8eb;border:1px solid #f4d7a8;padding:16px;border-radius:12px}
+.btn{display:inline-block;background:var(--green);color:white;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;margin:8px 6px 0 0}
+.btn.alt{background:var(--blue)}
+footer{background:#12364d;color:#eaf4f8;text-align:center;padding:24px 5%;font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:600px){header{align-items:flex-start;padding:12px 4%}header img{width:70px;height:70px}.brand p{font-size:12px}nav{gap:12px}nav a{font-size:13px}.hero{padding:40px 5%}}
+
+/* Professional staff profiles and awareness gallery */
+.social-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.social-link{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:12px;
+  color:#fff;text-decoration:none;font-weight:700;box-shadow:0 4px 12px #1232;transition:transform .2s}
+.social-link:hover{transform:translateY(-2px)}
+.social-link svg{width:22px;height:22px;fill:currentColor}
+.social-instagram{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
+.social-facebook{background:#1877f2}.social-x{background:#111}
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.staff-profile{text-align:center;border:1px solid #dce9ef;border-radius:16px;padding:18px;background:#fff;
+  box-shadow:0 6px 20px #0b456010}
+.staff-photo{width:150px;height:150px;border-radius:50%;object-fit:cover;background:#edf3f6;
+  border:4px solid #e3f1f7;margin:0 auto 12px;display:block}
+.staff-placeholder{width:150px;height:150px;border-radius:50%;margin:0 auto 12px;background:#edf3f6;
+  display:flex;align-items:center;justify-content:center;color:#6b8290;font-size:42px;border:4px solid #e3f1f7}
+.staff-profile h4{margin:6px 0;color:#0756a5;font-size:19px}
+.staff-role{font-weight:700;color:#188b35}
+.staff-org{font-size:13px;color:#5d7180;line-height:1.5;margin-top:7px}
+.upload-label{display:inline-block;background:#0756a5;color:#fff;padding:9px 13px;border-radius:8px;
+  cursor:pointer;font-weight:700;font-size:13px;margin-top:10px}
+.upload-label input{display:none}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin-top:18px}
+.gallery-item{border:1px solid #dce9ef;border-radius:13px;padding:10px;background:#fff}
+.gallery-item img{width:100%;height:180px;object-fit:cover;border-radius:9px;display:block}
+.gallery-item input[type=text]{width:100%;padding:9px;margin-top:8px;border:1px solid #cbd9e1;border-radius:8px;font:inherit}
+.upload-panel{background:#f4f9fc;border:1px dashed #9bb8c8;border-radius:14px;padding:16px}
+@media(max-width:600px){.staff-photo,.staff-placeholder{width:125px;height:125px}.social-link{padding:9px 12px}}
+
+
+</style>
+<style id="christmas-theme-style">
+/* Christmas special theme – seasonal decoration, original content preserved */
+:root{--xmas-red:#b51f35;--xmas-green:#126b43;--xmas-gold:#f2c45b}
+body{background:linear-gradient(180deg,#fffdf8 0%,#ffffff 38%)}
+header{background:linear-gradient(115deg,#075b3d,#0c784b 58%,#a51e35);position:relative;overflow:hidden}
+header:after{content:"✦  ✧  ✦  ✧  ✦";position:absolute;right:4%;top:8px;color:#ffe7a0;letter-spacing:9px;font-size:17px;opacity:.9;pointer-events:none}
+nav a{color:#126b43}
+.hero{background:radial-gradient(circle at 10% 15%,#fff2d5 0 3%,transparent 3.5%),linear-gradient(120deg,#fff3e8,#e9f7ee 55%,#fff0f1);position:relative;overflow:hidden}
+.hero h2{color:#a51e35}
+.tag{background:#e4f5e9;color:#126b43;border-color:#b9dfc6}
+.btn{background:#126b43}.btn.alt{background:#a51e35}
+h3{color:#126b43}
+.card{border-color:#d9eadf}
+.staff{border-left-color:#b51f35}
+.xmas-ribbon{background:linear-gradient(90deg,#a51e35,#126b43);color:#fff;text-align:center;padding:10px 12px;font-weight:700;letter-spacing:.2px}
+.xmas-ribbon .star{color:#ffe39a;padding:0 8px}
+.xmas-greeting{display:inline-block;margin:12px auto 0;padding:7px 16px;border:1px solid #e8c978;border-radius:30px;background:#fffaf0;color:#8f2631;font-weight:700}
+.xmas-lights{height:12px;background:radial-gradient(circle,#ffe18a 0 3px,transparent 4px) 0 0/42px 12px repeat-x;filter:drop-shadow(0 0 4px #f4c95e)}
+footer{background:linear-gradient(110deg,#075b3d,#12364d 65%,#8f1c31)}
+@media(max-width:600px){header:after{font-size:12px;right:3%;top:4px}.xmas-ribbon{font-size:13px}}
+</style>
+<style id="newyear-theme-style">
+
+/* New Year special theme – automatically active on Dec 31 and Jan 1 */
+body{background:linear-gradient(180deg,#fffaf0 0%,#ffffff 42%)}
+header{background:linear-gradient(115deg,#101b4b,#263c80 58%,#9a6a18);position:relative;overflow:hidden}
+header:after{content:"✦  ✧  ✦  ✧  ✦";position:absolute;right:4%;top:8px;color:#ffe6a0;letter-spacing:9px;font-size:17px;opacity:.95;pointer-events:none}
+nav a{color:#263c80}
+.hero{background:radial-gradient(circle at 12% 18%,#fff0bd 0 3%,transparent 3.5%),linear-gradient(120deg,#fff8e6,#edf1ff 55%,#fff4e8);position:relative;overflow:hidden}
+.hero h2{color:#263c80}
+.tag{background:#fff3cf;color:#76500b;border-color:#e8ce85}
+.btn{background:#263c80}.btn.alt{background:#a87518}
+h3{color:#263c80}
+.card{border-color:#eadfbd}
+.staff{border-left-color:#b78b2e}
+footer{background:linear-gradient(110deg,#101b4b,#263c80 65%,#8c641d)}
+.ny-lights{height:12px;background:radial-gradient(circle,#ffe18a 0 3px,transparent 4px) 0 0/38px 12px repeat-x;filter:drop-shadow(0 0 5px #e9c35b)}
+.ny-ribbon{background:linear-gradient(90deg,#101b4b,#b48626,#101b4b);color:#fff;text-align:center;padding:10px 12px;font-weight:700;letter-spacing:.2px}
+.ny-ribbon .star{color:#ffe39a;padding:0 8px}
+.ny-greeting{display:inline-block;margin:12px auto 0;padding:7px 16px;border:1px solid #e3c36c;border-radius:30px;background:#fffaf0;color:#76500b;font-weight:700}
+@media(max-width:600px){header:after{font-size:12px;right:3%;top:4px}.ny-ribbon{font-size:13px}}
+
+</style>
+<style>
+
+/* Annual national, cultural and health observance day banner */
+#observance-banner{display:none;text-align:center;padding:12px 14px;color:#fff;
+  font-weight:700;background:linear-gradient(100deg,#075b70,#138b83);
+  box-shadow:0 3px 12px #1232}
+#observance-banner .obs-small{display:block;font-size:12px;font-weight:600;opacity:.92}
+#observance-banner .obs-title{display:block;font-size:17px}
+#observance-banner .obs-date{display:block;font-size:12px;opacity:.92}
+body.obs-patriotic #observance-banner{background:linear-gradient(100deg,#e87516,#fff 50%,#16834a);color:#173b2a}
+body.obs-cultural #observance-banner{background:linear-gradient(100deg,#8b3b91,#c05a87)}
+body.obs-health #observance-banner{background:linear-gradient(100deg,#075b70,#138b83)}
+body.obs-special #observance-banner{background:linear-gradient(100deg,#263c80,#a87518)}
+
+</style>
+</head>
+<body>
+<div id="observance-banner" role="status" aria-live="polite"></div>
+<div id="xmas-lights" class="xmas-lights" aria-hidden="true"></div>
+<div id="ny-lights" class="ny-lights" aria-hidden="true" hidden></div>
+<div id="ny-ribbon" class="ny-ribbon" hidden><span class="star">✦</span> இனிய புத்தாண்டு நல்வாழ்த்துகள்! · Happy New Year <span class="star">✦</span></div>
+<div id="xmas-ribbon" class="xmas-ribbon"><span class="star">✦</span> கிறிஸ்துமஸ் நல்வாழ்த்துகள்! · Merry Christmas 2026 <span class="star">✦</span></div>
+<header>
+  <img src="logo.png" alt="DIV 148 UHWC logo" loading="eager">
+  <div class="brand">
+    <h1>வார்டு 148 – நகர்ப்புற நலவாழ்வு மையம்</h1>
+    <p>HEALTH &amp; WELLNESS CENTRE · DIVISION 148</p>
+    <p>பாலவிநாயகா நகர், நெற்குன்றம், சென்னை</p>
+  </div>
+</header>
+<nav aria-label="முதன்மை வழிசெலுத்தல்">
+  <a href="#home">முகப்பு / Home</a>
+  <a href="#about">எங்களைப் பற்றி / About</a>
+  <a href="#services">சேவைகள் / Services</a>
+  <a href="#photos">புகைப்படங்கள் / Photos</a>
+  <a href="#team">மருத்துவக் குழு / Medical Team</a>
+  <a href="#contact">தொடர்பு / Contact</a>
+  <a href="#feedback">பொதுமக்கள் கருத்து / Public Feedback</a>
+</nav>
+
+
+
+<div class="hero" id="home">
+  <span class="tag">DIV 148 UHWC</span><div id="ny-greeting" class="ny-greeting" hidden>✨ புதிய நம்பிக்கைகள், மகிழ்ச்சி மற்றும் ஆரோக்கியம் நிறைந்த புத்தாண்டு வாழ்த்துகள்! ✨</div>
+<div id="xmas-greeting" class="xmas-greeting">🎄 அன்பும் அமைதியும் ஆரோக்கியமும் நிறைந்த கிறிஸ்துமஸ் நல்வாழ்த்துகள்! 🎅</div>
+  <h2>ஆரோக்கியமான சமுதாயம்!<br>Healthy Community!</h2>
+  <p>உங்கள் நலன் – எங்கள் முன்னுரிமை.</p>
+  <p>Your health and well-being are our priority.</p>
+  <a class="btn alt" href="#services">சேவைகளைப் பார்க்க / Our Services</a>
+  <a class="btn" href="#contact">எங்கள் முகவரி / Find Us</a>
+</div>
+<main>
+<section id="about">
+  <h3>எங்களைப் பற்றி / About Us</h3>
+  <p>வார்டு 148 நகர்ப்புற நலவாழ்வு மையம், பாலவிநாயகா நகர், நெற்குன்றம், சென்னையில் அமைந்துள்ளது. பொதுமக்களின் நலவாழ்வு மற்றும் சுகாதார விழிப்புணர்வை மேம்படுத்துவதே எங்கள் நோக்கம்.</p>
+  <p class="sub">Ward 148 Health and Wellness Centre is located at Balavinayaga Nagar, Nerkundram, Chennai. Our aim is to support community well-being and promote health awareness.</p>
+</section>
+<section id="services">
+  <h3>மருத்துவ சேவைகள் / Health Services</h3>
+  <p class="small">கீழே உள்ளவை இணையதளத்திற்கான பொதுவான சேவைப் பிரிவுகள். மையத்தில் உண்மையில் வழங்கப்படும் சேவைகளுக்கு ஏற்ப நிர்வாகம் உறுதிப்படுத்தி மாற்றவும்.</p>
+  <div class="cards">
+    <div class="card"><h4>பொது மருத்துவ ஆலோசனை</h4><div>General Medical Consultation</div></div>
+    <div class="card"><h4>தாய் மற்றும் சேய் நலம்</h4><div>Maternal and Child Health</div></div>
+    <div class="card"><h4>தடுப்பூசி சேவைகள்</h4><div>Immunization Services</div></div>
+    <div class="card"><h4>தொற்றா நோய் பரிசோதனை</h4><div>Non-Communicable Disease Screening</div></div>
+    <div class="card"><h4>சுகாதார விழிப்புணர்வு</h4><div>Health Education and Awareness</div></div>
+    <div class="card"><h4>நலவாழ்வு வழிகாட்டுதல்</h4><div>Wellness Guidance</div></div>
+  </div>
+</section>
+
+
+<section id="photos">
+  <h3>சுகாதார விழிப்புணர்வு புகைப்படத் தொகுப்பு / Health Awareness Gallery</h3>
+  <p class="sub">முகாம்கள், விழிப்புணர்வு நிகழ்ச்சிகள், சுகாதாரச் செய்திகள் மற்றும் பொதுமக்களுக்கான விழிப்புணர்வு படங்கள்.</p>
+  <div class="upload-panel">
+    <label for="awarenessUpload" style="display:block;font-weight:bold;margin-bottom:8px">புதிய விழிப்புணர்வு புகைப்படங்களைத் தேர்வு செய்யவும் / Add New Awareness Photos</label>
+    <input id="awarenessUpload" type="file" accept="image/*" multiple style="max-width:100%;padding:10px;background:#fff;border:1px solid #b8cbd7;border-radius:9px">
+    <p class="small">ஒரே நேரத்தில் பல புகைப்படங்களைத் தேர்வு செய்யலாம். தலைப்பையும் சேர்க்கலாம். இங்கு காட்டப்படுவது முன்னோட்டம் மட்டுமே; அனைவருக்கும் இணையதளத்தில் நிரந்தரமாகக் காட்ட, புகைப்படக் கோப்புகளையும் GitHub Repository-ல் பதிவேற்ற வேண்டும்.</p>
+    <div id="awarenessGallery" class="gallery-grid" aria-live="polite"></div>
+  </div>
+</section>
+
+
+
+<section id="team">
+  <h3>மருத்துவக் குழு / Our Medical Team</h3>
+  <p class="sub">வார்டு 148 நகர்ப்புற நலவாழ்வு மையத்தின் பணியாளர்கள்</p>
+  <div class="staff-grid">
+    <article class="staff-profile">
+      <img id="doctorPhoto" class="staff-photo" src="images/doctor_div148.png" alt="டாக்டர் கங்கா உதய லட்சுமி">
+      <h4>டாக்டர் கங்கா உதய லட்சுமி</h4>
+      <div class="staff-role">மருத்துவர் / Doctor</div>
+      <div class="staff-org">National Health Mission (NHM)<br>NUHM, GCC, Chennai</div>
+      <label class="upload-label">மருத்துவர் புகைப்படம் பதிவேற்றம்
+        <input type="file" accept="image/*" data-preview="doctorPhoto">
+      </label>
+    </article>
+    <article class="staff-profile">
+      <img id="nursePhoto" class="staff-photo" src="images/nurse_div148.png" alt="பசும்பொன் – செவிலியர்">
+      <h4>பசும்பொன்</h4>
+      <div class="staff-role">செவிலியர் / Nursing Staff</div>
+      <div class="staff-org">National Health Mission (NHM)<br>NUHM, GCC, Chennai</div>
+      <label class="upload-label">செவிலியர் புகைப்படம் பதிவேற்றம்
+        <input type="file" accept="image/*" data-preview="nursePhoto">
+      </label>
+    </article>
+    <article class="staff-profile">
+      <img id="inspectorPhoto" class="staff-photo" src="images/health_inspector_div148.png" alt="பிரவீன் – சுகாதார ஆய்வாளர்">
+      <h4>பிரவீன்</h4>
+      <div class="staff-role">சுகாதார ஆய்வாளர் / Health Inspector</div>
+      <div class="staff-org">National Health Mission (NHM)<br>NUHM, GCC, Chennai</div>
+      <label class="upload-label">சுகாதார ஆய்வாளர் புகைப்படம் பதிவேற்றம்
+        <input type="file" accept="image/*" data-preview="inspectorPhoto">
+      </label>
+    </article>
+  </div>
+  <p class="small">குறிப்பு: புகைப்படங்களைத் தேர்வு செய்தால் இந்த உலாவியில் முன்னோட்டமாகத் தெரியும். இணையதளத்தில் நிரந்தரமாக வெளியிட, படங்களை GitHub-ல் பதிவேற்றி, கோப்பு பெயர்களை HTML-ல் இணைக்க வேண்டும்.</p>
+</section>
+
+<section id="contact">
+  <h3>தொடர்பு மற்றும் முகவரி / Contact &amp; Location</h3>
+  <div class="card">
+    <h4>வார்டு 148 நகர்ப்புற நலவாழ்வு மையம்</h4>
+    <p>பாலவிநாயகா நகர், நெற்குன்றம், சென்னை, தமிழ்நாடு, இந்தியா.</p>
+    <p>Balavinayaga Nagar, Nerkundram, Chennai, Tamil Nadu, India.</p>
+    <p><strong>தொலைபேசி / Phone:</strong> தற்போது இணையதளத்தில் வழங்கப்படவில்லை / Not provided.</p>
+    <p><strong>மின்னஞ்சல் / Email:</strong>
+      <a href="mailto:uhwc148@gmail.com">uhwc148@gmail.com</a>
+    </p>
+    <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Health+and+Wellness+Centre+Division+148+Balavinayaga+Nagar+Nerkundram+Chennai">Google Maps-ல் தேடவும் / Search on Google Maps</a>
+  
+    
+    <div style="margin-top:22px;padding-top:16px;border-top:1px solid #dce9ef">
+      <h4 style="color:#0756a5;margin:0 0 10px">எங்கள் சமூக வலைதளங்கள் / Follow Us</h4>
+      <p style="margin:0 0 12px">எங்கள் சுகாதார விழிப்புணர்வு செய்திகள் மற்றும் நிகழ்ச்சிகளைப் பின்தொடருங்கள்.</p>
+      <div class="social-links">
+        <a class="social-link social-instagram" target="_blank" rel="noopener noreferrer"
+           href="https://www.instagram.com/div148.healthandwellness?cnvx=MWo4bWphZnNtaWhzOQ==" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm5.7-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>
+          Instagram
+        </a>
+        <a class="social-link social-facebook" target="_blank" rel="noopener noreferrer"
+           href="https://www.facebook.com/share/19wXNpsmLK/" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4z"/></svg>
+          Facebook
+        </a>
+        <a class="social-link social-x" target="_blank" rel="noopener noreferrer"
+           href="https://x.com/uhwc148" aria-label="X Twitter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 13.8 4.8 22H1.7l7.3-8.4L1.2 2h6.5l4.5 7.5L18.9 2zm-1.1 17.9h1.7L6.7 4H4.9l12.9 15.9z"/></svg>
+          X (Twitter)
+        </a>
+      </div>
+    </div>
+
+</div>
+</section>
+<section id="feedback" style="max-width:1100px;margin:26px auto 0;padding:28px 5%;scroll-margin-top:70px">
+  <div style="background:linear-gradient(135deg,#eaf5ff,#effaef);border:2px solid #168b45;border-radius:18px;padding:clamp(20px,4vw,38px);box-shadow:0 8px 24px #1232">
+    <div style="text-align:center">
+      <span style="display:inline-block;background:#168b45;color:#fff;padding:6px 16px;border-radius:30px;font-weight:bold">PUBLIC FEEDBACK</span>
+      <h2 style="font-size:clamp(28px,5vw,42px);line-height:1.25;color:#0756a5;margin:14px 0 4px">பொதுமக்கள் கருத்துகள்</h2>
+      <h3 style="font-size:clamp(20px,3vw,27px);color:#188b35;margin:0 0 8px">Public Feedback &amp; Suggestions</h3>
+      <p style="font-size:17px;margin:8px auto 20px;max-width:700px">எங்கள் சேவைகள் குறித்து உங்கள் கருத்துகள், ஆலோசனைகள் மற்றும் பரிந்துரைகளைப் பகிருங்கள். உங்கள் கருத்துகள் சேவையை மேம்படுத்த உதவும்.</p>
+      <p style="font-size:15px;margin:0 auto 20px;max-width:700px;color:#4b6272">Share your feedback and suggestions to help us improve our services.</p>
+    </div>
+    <form id="feedbackForm" style="max-width:760px;margin:auto">
+      <label for="fbName" style="display:block;font-weight:bold;margin:12px 0 5px">பெயர் / Name (விருப்பம் / Optional)</label>
+      <input id="fbName" name="name" type="text" maxlength="100" placeholder="உங்கள் பெயர் / Your name" style="width:100%;padding:13px;border:1px solid #b8cbd7;border-radius:9px;font:inherit;background:white">
+      <label for="fbType" style="display:block;font-weight:bold;margin:14px 0 5px">கருத்தின் வகை / Feedback type</label>
+      <select id="fbType" name="type" style="width:100%;padding:13px;border:1px solid #b8cbd7;border-radius:9px;font:inherit;background:white">
+        <option>பாராட்டு / Appreciation</option>
+        <option>பரிந்துரை / Suggestion</option>
+        <option>புகார் / Complaint</option>
+        <option>மற்றவை / Other</option>
+      </select>
+      <label for="fbMessage" style="display:block;font-weight:bold;margin:14px 0 5px">உங்கள் கருத்து / Your feedback *</label>
+      <textarea id="fbMessage" name="message" required rows="5" maxlength="3000" placeholder="உங்கள் கருத்தை இங்கே எழுதவும் / Write your feedback here" style="width:100%;padding:13px;border:1px solid #b8cbd7;border-radius:9px;font:inherit;background:white;resize:vertical"></textarea>
+      <button type="submit" style="display:block;width:100%;margin-top:18px;padding:15px;border:0;border-radius:10px;background:#168b45;color:white;font-size:18px;font-weight:bold;cursor:pointer">கருத்தை மின்னஞ்சல் மூலம் அனுப்பவும் / Send Feedback</button>
+      <p id="feedbackNote" style="font-size:13px;color:#4b6272;margin:12px 0 0;text-align:center">குறிப்பு: அனுப்பு என்பதை அழுத்தினால் உங்கள் மின்னஞ்சல் செயலி திறக்கும். அங்கிருந்து அனுப்புவதை உறுதிப்படுத்தவும். / Your email app will open; please send the prepared message there.</p>
+    </form>
+  </div>
+</section>
+<section>
+  <div class="notice"><strong>குறிப்பு / Note:</strong> இந்த இணையதளம் தகவல் பகிர்வுக்கானது. அவசர மருத்துவ உதவிக்கு அருகிலுள்ள அவசர சிகிச்சை மையத்தை அணுகவும். நோயாளிகளின் தனிப்பட்ட மருத்துவத் தகவல்களை இந்தப் பக்கத்தில் பதிவிட வேண்டாம்.<br><span class="small">This website is for general information. Do not publish patients’ personal or medical information here.</span></div>
+</section>
+</main>
+<footer>
+  <strong>DIVISION 148 – HEALTH &amp; WELLNESS CENTRE</strong><br>
+  பாலவிநாயகா நகர், நெற்குன்றம், சென்னை<br>
+  <span>© 2026 · Community Health &amp; Wellness</span>
+</footer>
+
+<script>
+
+document.getElementById('photoUpload').addEventListener('change', function (event) {
+  const gallery = document.getElementById('photoGallery');
+  gallery.innerHTML = '';
+  Array.from(event.target.files || []).forEach(function (file) {
+    if (!file.type.startsWith('image/')) return;
+    const card = document.createElement('div');
+    card.className = 'card';
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(file);
+    img.alt = file.name;
+    img.style.cssText = 'width:100%;height:190px;object-fit:cover;border-radius:9px';
+    const caption = document.createElement('p');
+    caption.className = 'small';
+    caption.textContent = file.name;
+    card.appendChild(img);
+    card.appendChild(caption);
+    gallery.appendChild(card);
+  });
+});
+
+document.getElementById('feedbackForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  const name = document.getElementById('fbName').value.trim() || 'பெயர் குறிப்பிடப்படவில்லை / Not provided';
+  const type = document.getElementById('fbType').value;
+  const message = document.getElementById('fbMessage').value.trim();
+  if (!message) return;
+  const subject = encodeURIComponent('DIVISION 148 UHWC - Public Feedback');
+  const body = encodeURIComponent('Name: ' + name + '\nFeedback type: ' + type + '\n\nFeedback:\n' + message);
+  document.getElementById('feedbackNote').textContent =
+    'உங்கள் மின்னஞ்சல் செயலியில் செய்தி தயாராக உள்ளது. தயவுசெய்து Send அழுத்தவும். / Your email app has the draft; please tap Send.';
+  window.location.href = 'mailto:uhwc148@gmail.com?subject=' + subject + '&body=' + body;
+});
+
+// Staff portrait previews (local browser preview)
+document.querySelectorAll('.staff-profile input[type="file"]').forEach(function(input) {
+  input.addEventListener('change', function() {
+    const file = input.files && input.files[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const img = document.getElementById(input.dataset.preview);
+    if (img.dataset.objectUrl) URL.revokeObjectURL(img.dataset.objectUrl);
+    img.dataset.objectUrl = URL.createObjectURL(file);
+    img.src = img.dataset.objectUrl;
+    img.hidden = false;
+  });
+});
+
+// Awareness gallery previews with editable captions
+document.getElementById('awarenessUpload').addEventListener('change', function(event) {
+  const gallery = document.getElementById('awarenessGallery');
+  Array.from(event.target.files || []).forEach(function(file) {
+    if (!file.type.startsWith('image/')) return;
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(file);
+    img.alt = file.name;
+    const caption = document.createElement('input');
+    caption.type = 'text';
+    caption.maxLength = 120;
+    caption.placeholder = 'புகைப்படத் தலைப்பு / Caption';
+    caption.value = file.name.replace(/\\.[^.]+$/, '');
+    item.appendChild(img);
+    item.appendChild(caption);
+    gallery.appendChild(item);
+  });
+});
+
+</script>
+
+
+<script>
+(function () {
+  var now = new Date();
+  var month = now.getMonth();
+  var day = now.getDate();
+
+  var isChristmasWindow = month === 11 && (day === 24 || day === 25);
+  var isNewYearWindow = (month === 11 && day === 31) || (month === 0 && day === 1);
+
+  if (!isChristmasWindow) {
+    var christmasTheme = document.getElementById('christmas-theme-style');
+    if (christmasTheme) christmasTheme.remove();
+    ['xmas-lights', 'xmas-ribbon', 'xmas-greeting'].forEach(function (id) {
+      var item = document.getElementById(id);
+      if (item) item.remove();
+    });
+  }
+
+  if (isNewYearWindow) {
+    var newYearTheme = document.getElementById('newyear-theme-style');
+    if (newYearTheme) newYearTheme.disabled = false;
+    ['ny-lights', 'ny-ribbon', 'ny-greeting'].forEach(function (id) {
+      var item = document.getElementById(id);
+      if (item) item.hidden = false;
+    });
+  } else {
+    var newYearTheme = document.getElementById('newyear-theme-style');
+    if (newYearTheme) newYearTheme.remove();
+    ['ny-lights', 'ny-ribbon', 'ny-greeting'].forEach(function (id) {
+      var item = document.getElementById(id);
+      if (item) item.remove();
+    });
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  // Annual observance dates supplied by the UHWC website administrator.
+  // Multiple observances on the same date are displayed together.
+  var observances = {
+    "01-01": ["ஆங்கிலப் புத்தாண்டு / New Year's Day"],
+    "01-14": ["பொங்கல் / Thai Pongal – Makar Sankranti"],
+    "01-15": ["பொங்கல் / Thai Pongal – Makar Sankranti (சில ஆண்டுகளில்)"],
+    "01-26": ["குடியரசு தினம் / Republic Day"],
+    "01-30": ["தேசிய தொழுநோய் ஒழிப்பு தினம் / National Leprosy Eradication Day"],
+    "02-04": ["உலக புற்றுநோய் தினம் / World Cancer Day"],
+    "02-10": ["தேசிய குடற்புழு நீக்க தினம் / National Deworming Day"],
+    "02-14": ["காதலர் தினம் / Valentine's Day"],
+    "03-03": ["உலக கேட்புத்திறன் தினம் / World Hearing Day"],
+    "03-08": ["மகளிர் தினம் / International Women's Day"],
+    "03-16": ["தேசிய தடுப்பூசி தினம் / National Vaccination Day"],
+    "03-20": ["உலக வாய் சுகாதார தினம் / World Oral Health Day"],
+    "03-21": ["உலக டவுன் சிண்ட்ரோம் தினம் / World Down Syndrome Day"],
+    "03-24": ["உலக காசநோய் தினம் / World TB Day"],
+    "04-02": ["உலக ஆட்டிசம் விழிப்புணர்வு தினம் / World Autism Awareness Day"],
+    "04-07": ["உலக சுகாதார தினம் / World Health Day"],
+    "04-11": ["உலக பார்கின்சன் தினம் / World Parkinson's Day", "தேசிய பாதுகாப்பான தாய்மை தினம் / National Safe Motherhood Day"],
+    "04-14": ["தமிழ்ப் புத்தாண்டு / Tamil New Year – Puthandu"],
+    "04-17": ["உலக ஹீமோபிலியா தினம் / World Hemophilia Day"],
+    "04-19": ["உலக கல்லீரல் தினம் / World Liver Day"],
+    "04-25": ["உலக மலேரியா தினம் / World Malaria Day"],
+    "05-01": ["உழைப்பாளர் தினம் / Labour Day"],
+    "05-08": ["உலக தலசீமியா தினம் / World Thalassemia Day", "உலக செஞ்சிலுவை தினம் / World Red Cross Day"],
+    "05-12": ["சர்வதேச செவிலியர் தினம் / International Nurses Day"],
+    "05-16": ["தேசிய டெங்கு தினம் / National Dengue Day"],
+    "05-17": ["உலக உயர் இரத்த அழுத்த தினம் / World Hypertension Day"],
+    "05-28": ["மாதவிடாய் சுகாதார தினம் / Menstrual Hygiene Day"],
+    "05-31": ["உலக புகையிலை எதிர்ப்பு தினம் / World No Tobacco Day"],
+    "06-05": ["சுற்றுச்சூழல் தினம் / World Environment Day"],
+    "06-14": ["உலக இரத்த தானம் செய்வோர் தினம் / World Blood Donor Day"],
+    "06-19": ["உலக அரிவாள் செல் விழிப்புணர்வு தினம் / World Sickle Cell Awareness Day"],
+    "06-21": ["சர்வதேச யோகா தினம் / International Yoga Day"],
+    "06-26": ["போதைப்பொருள் ஒழிப்பு தினம் / International Day Against Drug Abuse"],
+    "07-01": ["தேசிய மருத்துவர்கள் தினம் / National Doctors' Day"],
+    "07-11": ["உலக மக்கள் தொகை தினம் / World Population Day"],
+    "07-28": ["உலக ஹெபடைடிஸ் தினம் / World Hepatitis Day"],
+    "07-29": ["உலக ORS தினம் / World ORS Day"],
+    "08-03": ["இந்திய உறுப்பு தான தினம் / Indian Organ Donation Day"],
+    "08-13": ["உலக உறுப்பு தான தினம் / World Organ Donation Day"],
+    "08-15": ["சுதந்திர தினம் / Independence Day"],
+    "09-05": ["ஆசிரியர் தினம் / Teachers' Day (India)"],
+    "09-08": ["உலக பிசியோதெரபி தினம் / World Physiotherapy Day"],
+    "09-10": ["உலக தற்கொலை தடுப்பு தினம் / World Suicide Prevention Day"],
+    "09-17": ["உலக நோயாளி பாதுகாப்பு தினம் / World Patient Safety Day"],
+    "09-21": ["உலக அல்சைமர் தினம் / World Alzheimer's Day"],
+    "09-25": ["உலக மருந்தாளுநர்கள் தினம் / World Pharmacists Day"],
+    "09-28": ["உலக ரேபிஸ் தினம் / World Rabies Day"],
+    "09-29": ["உலக இதய தினம் / World Heart Day"],
+    "10-02": ["காந்தி ஜெயந்தி / Gandhi Jayanti"],
+    "10-10": ["உலக மனநல தினம் / World Mental Health Day"],
+    "10-12": ["உலக மூட்டுவலி தினம் / World Arthritis Day"],
+    "10-15": ["உலக கைகழுவும் தினம் / Global Handwashing Day"],
+    "10-16": ["உலக மயக்க மருந்து தினம் / World Anaesthesia Day"],
+    "10-20": ["உலக ஆஸ்டியோபோரோசிஸ் தினம் / World Osteoporosis Day"],
+    "10-24": ["உலக போலியோ தினம் / World Polio Day"],
+    "10-29": ["உலக பக்கவாதம் தினம் / World Stroke Day"],
+    "10-31": ["ஹாலோவீன் / Halloween"],
+    "11-07": ["தேசிய புற்றுநோய் விழிப்புணர்வு தினம் / National Cancer Awareness Day"],
+    "11-08": ["உலக கதிரியக்கவியல் தினம் / International Day of Radiology"],
+    "11-12": ["உலக நிமோனியா தினம் / World Pneumonia Day"],
+    "11-14": ["குழந்தைகள் தினம் / Children's Day (India)", "உலக நீரிழிவு தினம் / World Diabetes Day"],
+    "11-17": ["தேசிய வலிப்பு நோய் தினம் / National Epilepsy Day", "உலக குறைப்பிரசவ தினம் / World Prematurity Day"],
+    "12-01": ["உலக எய்ட்ஸ் தினம் / World AIDS Day"],
+    "12-03": ["சர்வதேச மாற்றுத்திறனாளிகள் தினம் / International Day of Persons with Disabilities"],
+    "12-10": ["சுகாதார ஆய்வாளர் தினம் / Health Inspector Day"],
+    "12-12": ["சர்வதேச உலகளாவிய சுகாதார பாதுகாப்பு தினம் / International Universal Health Coverage Day"],
+    "12-25": ["கிறிஸ்துமஸ் / Christmas"]
+  };
+
+  var now = new Date();
+  var key = String(now.getMonth() + 1).padStart(2, "0") + "-" +
+            String(now.getDate()).padStart(2, "0");
+  var items = observances[key];
+  var banner = document.getElementById("observance-banner");
+
+  if (items && banner) {
+    var month = now.getMonth() + 1;
+    var patriotic = ["01-26", "08-15", "10-02"].indexOf(key) !== -1;
+    var cultural = ["01-14", "01-15", "01-01", "02-14", "04-14", "10-31", "12-25"].indexOf(key) !== -1;
+    var special = ["12-10"].indexOf(key) !== -1;
+    document.body.classList.add(patriotic ? "obs-patriotic" :
+      (cultural ? "obs-cultural" : (special ? "obs-special" : "obs-health")));
+    banner.innerHTML = '<span class="obs-small">இன்றைய சிறப்பு நாள் · TODAY\'S SPECIAL DAY</span>' +
+      '<span class="obs-title">' + items.join(" · ") + '</span>' +
+      '<span class="obs-date">' + String(now.getDate()).padStart(2, "0") + '-' +
+      String(month).padStart(2, "0") + '</span>';
+    banner.style.display = "block";
+  }
+})();
+</script>
+
+</body>
+</html>
