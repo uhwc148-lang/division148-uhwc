@@ -366,7 +366,36 @@ document.getElementById('awarenessUpload').addEventListener('change', function(e
   });
 });
 
-</script>
+// Load previously published awareness photos
+fetch('./awareness-posts.json')
+  .then(response => {
+    if (!response.ok) throw new Error('Unable to load posts');
+    return response.json();
+  })
+  .then(posts => {
+    const gallery = document.getElementById('awarenessGallery');
+
+    posts.forEach(post => {
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+
+      const img = document.createElement('img');
+      img.src = post.image;
+      img.alt = post.titleEn || 'Awareness Photo';
+
+      const title = document.createElement('h4');
+      title.textContent = post.titleTa || post.titleEn || '';
+
+      const caption = document.createElement('p');
+      caption.textContent = post.messageTa || post.messageEn || '';
+
+      item.appendChild(img);
+      item.appendChild(title);
+      item.appendChild(caption);
+      gallery.appendChild(item);
+    });
+  })
+  .catch(error => console.error(error));</script>
 
 
 <script>
